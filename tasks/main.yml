@@ -1,0 +1,19 @@
+---
+- name: Map voor het compose project
+  ansible.builtin.file:
+    path: "/opt/{{ compose_project }}"
+    state: directory
+    mode: "0755"
+
+- name: Zet docker-compose.yml neer
+  ansible.builtin.copy:
+    content: "{{ compose_content }}"
+    dest: "/opt/{{ compose_project }}/docker-compose.yml"
+    mode: "0600"
+
+- name: Start de containers
+  ansible.builtin.command: docker compose up -d
+  args:
+    chdir: "/opt/{{ compose_project }}"
+  register: compose_up
+  changed_when: "'Started' in compose_up.stderr or 'Recreated' in compose_up.stderr"

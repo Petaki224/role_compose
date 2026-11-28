@@ -1,0 +1,5 @@
+---
+# Naam van het project (map /opt/<compose_project>)
+compose_project: app
+# Inhoud van docker-compose.yml
+compose_content: ""
